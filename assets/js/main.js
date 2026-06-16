@@ -16,6 +16,7 @@ const themeToggle = document.getElementById('themeToggle');
 const floatingWhatsapp = document.querySelector('.floating-whatsapp');
 const contactSection = document.getElementById('contact');
 const portfolioSection = document.getElementById('portfolio');
+const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
 const lightbox = document.getElementById('projectLightbox');
 const lightboxImage = document.getElementById('lightboxImage');
 const lightboxTitle = document.getElementById('lightboxTitle');
@@ -29,7 +30,34 @@ const languageStorageKey = 'oplus-language';
 const themeStorageKey = 'oplus-theme';
 const supportedLanguages = ['ar', 'en'];
 const supportedThemes = ['dark', 'light'];
-const heroMotionEnabled = document.documentElement.dataset.motion !== 'off';
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const heroMotionEnabled =
+  document.documentElement.dataset.motion === 'on' ||
+  (document.documentElement.dataset.motion !== 'off' && !reducedMotionQuery.matches);
+const heroSlideInterval = 5500;
+let activeHeroSlideIndex = 0;
+
+function setHeroSlide(index) {
+  heroSlides.forEach((slide, slideIndex) => {
+    slide.classList.toggle('is-active', slideIndex === index);
+  });
+}
+
+if (heroSlides.length) {
+  heroSlides.forEach((slide) => {
+    const preload = new Image();
+    preload.src = slide.currentSrc || slide.src;
+  });
+  setHeroSlide(0);
+}
+
+if (heroSlides.length > 1 && heroMotionEnabled) {
+  setInterval(() => {
+    const next = (activeHeroSlideIndex + 1) % heroSlides.length;
+    activeHeroSlideIndex = next;
+    setHeroSlide(activeHeroSlideIndex);
+  }, heroSlideInterval);
+}
 
 function readStoredLanguage() {
   try {
@@ -72,12 +100,12 @@ let currentLanguage = supportedLanguages.includes(requestedLanguage)
   ? requestedLanguage
   : supportedLanguages.includes(storedLanguage)
     ? storedLanguage
-    : 'ar';
+    : 'en';
 let currentTheme = supportedThemes.includes(requestedTheme)
   ? requestedTheme
   : supportedThemes.includes(storedTheme)
     ? storedTheme
-    : document.documentElement.dataset.theme || 'dark';
+    : document.documentElement.dataset.theme || 'light';
 let lightboxItems = [];
 let activeLightboxIndex = 0;
 let lastFocusedElement = null;
