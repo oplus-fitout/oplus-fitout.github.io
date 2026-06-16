@@ -1,44 +1,78 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>O Plus Fit-Out | تصميم داخلي وتشطيبات وتنفيذ</title>
-  <meta name="description" content="O Plus Fit-Out شركة متخصصة في التصميم الداخلي، التشطيبات الفاخرة، التنفيذ المتكامل، وإدارة مشاريع fit-out في مصر." />
+  <title>Oplus | تصميم وتنفيذ ديكورات داخلية</title>
+  <meta name="description" content="Oplus شركة متخصصة في تصميم وتنفيذ الديكورات الداخلية للشقق السكنية والمكاتب والمشاريع التجارية." />
   <meta name="theme-color" content="#0b0f12" />
-  <meta property="og:title" content="O Plus Fit-Out | Interior Design & Fit-Out" />
-  <meta property="og:description" content="من الفكرة إلى التسليم: تصميم، تنفيذ، تشطيبات فاخرة، وإدارة مشروع باحترافية." />
+  <meta property="og:title" content="Oplus | Interior Design & Fit-Out" />
+  <meta property="og:description" content="تصميم وتنفيذ ديكورات داخلية للشقق والمكاتب والمشاريع التجارية باحترافية." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
-  <link rel="icon" href="assets/images/logo-placeholder.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/images/Logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var theme = params.get('theme') || localStorage.getItem('oplus-theme');
+        var motion = params.get('motion');
+        var storedMotion = localStorage.getItem('oplus-motion');
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        if (motion === 'on') {
+          root.dataset.motion = 'on';
+          localStorage.setItem('oplus-motion', 'on');
+        } else if (motion === 'off') {
+          root.dataset.motion = 'off';
+          localStorage.setItem('oplus-motion', 'off');
+        } else if (motion === 'auto') {
+          localStorage.removeItem('oplus-motion');
+          root.dataset.motion = 'on';
+        } else if (storedMotion === 'off') {
+          root.dataset.motion = 'off';
+        } else {
+          root.dataset.motion = 'on';
+        }
+      } catch (error) {
+        root.dataset.theme = root.dataset.theme || 'dark';
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=hero-motion-default-2" />
 </head>
 <body>
   <div class="site-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header" id="top">
     <div class="container header-shell">
-      <a class="brand" href="#top" aria-label="O Plus Fit-Out">
-        <img src="assets/images/logo-placeholder.svg" alt="O Plus Fit-Out" width="52" height="52" />
+      <a class="brand" href="#top" aria-label="Oplus">
+        <img src="assets/images/Logo.jpeg" alt="Oplus" width="52" height="52" />
         <span>
-          <strong>O Plus Fit-Out</strong>
-          <small>Interior • Exterior • Fine Finishing</small>
+          <strong data-i18n="brandName">Oplus</strong>
+          <small data-i18n="brandTagline">Interior Design & Fit-Out</small>
         </span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
-        <a href="#about">عن الشركة</a>
-        <a href="#services">الخدمات</a>
-        <a href="#portfolio">الأعمال</a>
-        <a href="#process">الخطوات</a>
-        <a href="#contact">تواصل</a>
+        <a href="#about" data-i18n="navAbout">عن الشركة</a>
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#portfolio" data-i18n="navPortfolio">أعمالنا</a>
+        <a href="#process" data-i18n="navProcess">الخطوات</a>
+        <a href="#contact" data-i18n="navContact">تواصل</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline" href="https://www.instagram.com/oplus_fitout" target="_blank" rel="noopener">إنستجرام</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language" aria-pressed="false">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الفاتح" aria-pressed="false">
+          <span class="theme-mark" aria-hidden="true"></span>
+          <span class="sr-only" data-i18n="themeToggle">تبديل الوضع البصري</span>
+        </button>
+        <a class="btn btn-outline" href="https://www.instagram.com/oplus_fitout" target="_blank" rel="noopener" data-i18n="instagram">إنستجرام</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">
           <span></span><span></span><span></span>
         </button>
@@ -47,71 +81,95 @@
   </header>
 
   <main>
-    <section class="hero section-dark" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span> Design • Fit-Out • Contracting</p>
-          <h1 id="hero-title">تشطيبات راقية تبدأ بتصميم ذكي وتنتهي بتسليم يليق بالمكان.</h1>
-          <p class="hero-lead">O Plus Fit-Out تقدم تجربة متكاملة في التصميم الداخلي، التشطيبات، التنفيذ، وإدارة المشروع من أول الفكرة حتى التسليم النهائي.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">اطلب استشارة</a>
-            <a class="btn btn-ghost" href="#portfolio">شاهد نماذج الأعمال</a>
-          </div>
-          <div class="hero-metrics" aria-label="مميزات الشركة">
-            <article>
-              <strong>تصميم</strong>
-              <span>حلول داخلية وخارجية متوازنة</span>
-            </article>
-            <article>
-              <strong>تنفيذ</strong>
-              <span>إدارة موقع ومتابعة جودة</span>
-            </article>
-            <article>
-              <strong>تسليم</strong>
-              <span>تفاصيل نهائية ونتيجة جاهزة للاستخدام</span>
-            </article>
-          </div>
-        </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-slide is-active" src="assets/images/IMG-20260612-WA0017.jpg" alt="" fetchpriority="high" />
+        <img class="hero-slide" src="assets/images/IMG-20260612-WA0054.jpg" alt="" decoding="async" />
+        <img class="hero-slide" src="assets/images/IMG-20260612-WA0037.jpg" alt="" decoding="async" />
+        <img class="hero-slide" src="assets/images/IMG-20260612-WA0143.jpg" alt="" decoding="async" />
+      </div>
+      <div class="hero-surface" aria-hidden="true"></div>
 
-        <div class="hero-visual reveal reveal-delay-1" aria-label="عرض بصري لمشاريع التصميم والتشطيب">
-          <div class="visual-frame main-image">
-            <img src="assets/images/hero-main.jpg" alt="تصميم داخلي فاخر من O Plus Fit-Out" />
-          </div>
-          <div class="visual-card floating-card card-top">
-            <b>Turnkey Fit-Out</b>
-            <span>تصميم + تنفيذ + تشطيب</span>
-          </div>
-          <div class="visual-frame detail-image">
-            <img src="assets/images/hero-detail.jpg" alt="تفاصيل تشطيب وخامات راقية" />
-          </div>
-          <div class="visual-card card-bottom">
-            <b>Fine Details</b>
-            <span>اختيار خامات وتناسق ألوان</span>
-          </div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span></span> <span data-i18n="eyebrow">تصميم / تنفيذ / مقاولات</span></p>
+        <h1 id="hero-title">Oplus</h1>
+        <p class="hero-statement" data-i18n="heroStatement">تصميم وتنفيذ ديكورات داخلية للشقق والمكاتب والمشاريع التجارية.</p>
+        <p class="hero-lead" data-i18n="heroLead">نقدم حلولًا تصميمية مبتكرة تجمع بين الجمال العملي والاستغلال الأمثل للمساحات، مع تنفيذ احترافي يضيف قيمة حقيقية للمكان.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact" data-i18n="bookConsultation">احجز استشارة</a>
+          <a class="btn btn-ghost" href="#portfolio" data-i18n="viewWork">شاهد الأعمال</a>
         </div>
       </div>
-      <a class="scroll-cue" href="#about" aria-label="انتقل إلى القسم التالي"><span></span></a>
+
+      <div class="container hero-proof" aria-label="مميزات Oplus">
+        <article>
+          <strong>01</strong>
+          <span data-i18n="proofLabelDesign">اتجاه التصميم</span>
+          <p data-i18n="proofDesign">حلول تصميمية مبتكرة وعملية</p>
+        </article>
+        <article>
+          <strong>02</strong>
+          <span data-i18n="proofLabelExecution">تنفيذ الموقع</span>
+          <p data-i18n="proofExecution">تنفيذ مطابق للتصميمات المعتمدة</p>
+        </article>
+        <article>
+          <strong>03</strong>
+          <span data-i18n="proofLabelValue">قيمة مستقبلية</span>
+          <p data-i18n="proofValue">قيمة حقيقية للمكان واحتياجاته المستقبلية</p>
+        </article>
+      </div>
     </section>
 
-    <section class="intro-strip" aria-label="نقاط قوة O Plus">
+    <section class="intro-strip" aria-label="مجالات عمل Oplus">
       <div class="container strip-grid reveal">
-        <p>Interior Architecture</p>
-        <p>Luxury Finishing</p>
-        <p>Site Execution</p>
-        <p>Project Management</p>
+        <p data-i18n="stripArchitecture">تصميم معماري داخلي</p>
+        <p data-i18n="stripExecution">تنفيذ داخلي</p>
+        <p data-i18n="stripMaterials">اختيار الخامات</p>
+        <p data-i18n="stripSpace">استغلال المساحات</p>
       </div>
     </section>
 
     <section class="section section-light about" id="about" aria-labelledby="about-title">
       <div class="container split-grid">
         <div class="section-heading reveal">
-          <span class="kicker">عن O Plus</span>
-          <h2 id="about-title">شركة تشطيبات وتصميم داخلي تفهم أن الفخامة في التفاصيل.</h2>
+          <span class="kicker" data-i18n="aboutKicker">عن Oplus</span>
+          <h2 id="about-title" data-i18n="aboutTitle">نصمم مساحات عصرية ووظيفية تضيف قيمة حقيقية للمكان.</h2>
         </div>
         <div class="rich-copy reveal reveal-delay-1">
-          <p>نشتغل على تحويل المساحات إلى تجربة متكاملة: توزيع عملي، هوية بصرية واضحة، خامات مناسبة، وتنفيذ مضبوط على الموقع. الهدف مش مجرد شكل جميل، لكن مساحة مريحة، عملية، ومتناسقة مع أسلوب العميل.</p>
-          <p>الصفحة مصممة لتقديم الشركة بشكل قوي للعميل النهائي، مع مساحة واضحة لعرض الصور الحقيقية وسابقة الأعمال عند إضافتها قبل الإطلاق العام.</p>
+          <p data-i18n="aboutCopy1">Oplus شركة متخصصة في تصميم وتنفيذ الديكورات الداخلية للشقق السكنية والمكاتب والمشاريع التجارية، نعمل على تقديم حلول تصميمية مبتكرة تجمع بين الجمال العملي والاستغلال الأمثل للمساحات.</p>
+          <p data-i18n="aboutCopy2">نلتزم بأعلى معايير الجودة في التنفيذ مع الحرص على مطابقة الأعمال للتصميمات المعتمدة باحترافية. هدفنا هو تحقيق رضا العميل من خلال تقديم حلول عصرية ووظيفية تضيف قيمة حقيقية للمكان وتلبي احتياجاته الحالية والمستقبلية.</p>
+          <div class="signature-row" aria-label="نطاق العمل">
+            <span data-i18n="signatureResidential">سكني</span>
+            <span data-i18n="signatureCommercial">تجاري</span>
+            <span data-i18n="signatureExterior">خارجي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark impact" aria-labelledby="impact-title">
+      <div class="container impact-grid">
+        <div class="section-heading reveal">
+          <span class="kicker" data-i18n="impactKicker">خبرة وأرقام</span>
+          <h2 id="impact-title" data-i18n="impactTitle">خبرة تنفيذ حقيقية تظهر في التفاصيل قبل الصور.</h2>
+          <p data-i18n="impactIntro">الأرقام هنا هدفها توضيح حجم الخبرة والثقة: مشاريع منفذة، سنوات عمل، وقطاعات نخدمها من أول التصميم حتى التسليم.</p>
+        </div>
+        <div class="impact-stats reveal reveal-delay-1" aria-label="أرقام Oplus">
+          <article class="impact-stat">
+            <strong class="stat-number" data-count="100" data-suffix="+">0</strong>
+            <span data-i18n="impactProjectsLabel">مشروع منفذ</span>
+            <p data-i18n="impactProjectsText">خبرة عملية في شقق ومكاتب ومساحات تجارية.</p>
+          </article>
+          <article class="impact-stat">
+            <strong class="stat-number" data-count="8" data-suffix="+">0</strong>
+            <span data-i18n="impactYearsLabel">سنوات خبرة</span>
+            <p data-i18n="impactYearsText">تراكم في التصميم، التشطيب، وإدارة تفاصيل الموقع.</p>
+          </article>
+          <article class="impact-stat">
+            <strong class="stat-number" data-count="3" data-suffix="">0</strong>
+            <span data-i18n="impactSectorsLabel">قطاعات عمل</span>
+            <p data-i18n="impactSectorsText">سكني، إداري، وتجاري بنفس مستوى العناية.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -119,41 +177,41 @@
     <section class="section section-dark services" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading centered reveal">
-          <span class="kicker">خدماتنا</span>
-          <h2 id="services-title">حلول متكاملة من أول التصور لحد آخر لمسة.</h2>
-          <p>كل خدمة مصممة لتقليل التعقيد على العميل، وضمان أن التصميم والتنفيذ ماشيين في اتجاه واحد.</p>
+          <span class="kicker" data-i18n="servicesKicker">خدماتنا</span>
+          <h2 id="services-title" data-i18n="servicesTitle">حلول متكاملة من أول التصور لحد آخر لمسة.</h2>
+          <p data-i18n="servicesIntro">كل خدمة مصممة لتقليل التعقيد على العميل، وضمان أن التصميم والتنفيذ يتحركان في اتجاه واحد.</p>
         </div>
 
         <div class="service-grid">
           <article class="service-card reveal">
             <span class="service-number">01</span>
-            <h3>تصميم داخلي</h3>
-            <p>توزيع مساحات، مود بورد، اختيار ألوان وخامات، وتصور متكامل لهوية المكان.</p>
+            <h3 data-i18n="service1Title">تصميم داخلي</h3>
+            <p data-i18n="service1Text">توزيع مساحات، مود بورد، اختيار ألوان وخامات، وتصور متكامل لهوية المكان.</p>
           </article>
           <article class="service-card reveal reveal-delay-1">
             <span class="service-number">02</span>
-            <h3>تشطيبات فاخرة</h3>
-            <p>تنفيذ أعمال التشطيب بدقة في التفاصيل، ومراعاة الجودة في كل مرحلة من مراحل المشروع.</p>
+            <h3 data-i18n="service2Title">تنفيذ وتشطيبات</h3>
+            <p data-i18n="service2Text">تنفيذ الأعمال بدقة واحترافية مع الالتزام بالتصميمات المعتمدة ومعايير الجودة.</p>
           </article>
           <article class="service-card reveal reveal-delay-2">
             <span class="service-number">03</span>
-            <h3>تنفيذ ومقاولات</h3>
-            <p>إدارة فرق العمل، تنسيق البنود، متابعة الموقع، وربط التصميم بالواقع التنفيذي.</p>
+            <h3 data-i18n="service3Title">إدارة المشروع</h3>
+            <p data-i18n="service3Text">تنسيق البنود وفرق العمل ومتابعة الموقع لضمان تسليم منظم وواضح للعميل.</p>
           </article>
           <article class="service-card reveal">
             <span class="service-number">04</span>
-            <h3>Architecture</h3>
-            <p>حلول معمارية داخلية وخارجية توازن بين الشكل، الاستخدام، ومتطلبات المشروع.</p>
+            <h3 data-i18n="service4Title">مشاريع تجارية</h3>
+            <p data-i18n="service4Text">حلول تصميم وتنفيذ للمكاتب والمحلات والمشاريع التجارية بما يخدم الهوية والاستخدام.</p>
           </article>
           <article class="service-card reveal reveal-delay-1">
             <span class="service-number">05</span>
-            <h3>تفاصيل وخامات</h3>
-            <p>اختيار خامات، إضاءة، حوائط، أرضيات، وأعمال خشبية بما يخدم النتيجة النهائية.</p>
+            <h3 data-i18n="service5Title">تفاصيل وخامات</h3>
+            <p data-i18n="service5Text">اختيار خامات، إضاءة، حوائط، أرضيات، وأعمال خشبية بما يخدم النتيجة النهائية.</p>
           </article>
           <article class="service-card reveal reveal-delay-2">
             <span class="service-number">06</span>
-            <h3>إشراف وتسليم</h3>
-            <p>متابعة جودة، مراجعة بنود، وحل مشكلات الموقع قبل التسليم النهائي للعميل.</p>
+            <h3 data-i18n="service6Title">إشراف وتسليم</h3>
+            <p data-i18n="service6Text">متابعة جودة ومراجعة بنود وحل تفاصيل الموقع قبل التسليم النهائي للعميل.</p>
           </article>
         </div>
       </div>
@@ -163,62 +221,107 @@
       <div class="container">
         <div class="section-heading portfolio-head reveal">
           <div>
-            <span class="kicker">سابقة الأعمال</span>
-            <h2 id="portfolio-title">اعرض أقوى مشاريعكم بصور كبيرة وواضحة.</h2>
+            <span class="kicker" data-i18n="portfolioKicker">أعمالنا</span>
+            <h2 id="portfolio-title" data-i18n="portfolioTitle">مشاريع منفذة توضح جودة التشطيب وقوة التفاصيل.</h2>
           </div>
-          <p>الصور الحالية داخل المشروع صور Placeholder للتصميم فقط. قبل النشر استبدلها بصور المشاريع الحقيقية بنفس المقاسات أو الأسماء.</p>
+          <p data-i18n="portfolioIntro">مساحة مخصصة لعرض الأعمال السابقة حسب نوع المشروع، بحيث يرى العميل الصور والتفاصيل المهمة بسرعة قبل التواصل.</p>
         </div>
 
         <div class="portfolio-tabs reveal" role="tablist" aria-label="فلترة المشاريع">
-          <button class="active" type="button" data-filter="all">الكل</button>
-          <button type="button" data-filter="residential">سكني</button>
-          <button type="button" data-filter="commercial">تجاري</button>
-          <button type="button" data-filter="details">تفاصيل</button>
+          <button class="active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="filterAll">الكل</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="living" data-i18n="filterLiving">ريسبشن</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="kitchen" data-i18n="filterKitchen">مطابخ</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="bedroom" data-i18n="filterBedroom">غرف نوم</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="bathroom" data-i18n="filterBathroom">حمامات</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="exterior" data-i18n="filterExterior">خارجي</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="details" data-i18n="filterDetails">تفاصيل</button>
         </div>
 
         <div class="portfolio-grid">
-          <article class="project-card large reveal" data-category="residential">
-            <img src="assets/images/project-01.jpg" alt="مشروع فيلا أو شقة فاخرة" />
+          <article class="project-card large reveal" data-category="living">
+            <img src="assets/images/IMG-20260612-WA0054.jpg" alt="ريسبشن فاخر بتشطيبات Oplus" loading="lazy" />
             <div class="project-overlay">
-              <span>Residential</span>
-              <h3>تصميم وتشطيب مساحة سكنية</h3>
-              <p>مكان هادئ، خامات دافئة، وإضاءة تبرز التفاصيل.</p>
+              <span data-i18n="categoryLiving">ريسبشن</span>
+              <h3 data-i18n="project1Title">ريسبشن فاخر بتفاصيل متوازنة</h3>
+              <p data-i18n="project1Text">توزيع واسع، خامات هادئة، وإضاءة تخدم الإحساس العام للمكان.</p>
             </div>
           </article>
-          <article class="project-card reveal reveal-delay-1" data-category="commercial">
-            <img src="assets/images/project-02.jpg" alt="مشروع تجاري أو إداري" />
+          <article class="project-card reveal reveal-delay-1" data-category="kitchen">
+            <img src="assets/images/IMG-20260613-WA0022.jpg" alt="مطبخ حديث بتشطيب راق" loading="lazy" />
             <div class="project-overlay">
-              <span>Commercial</span>
-              <h3>مساحة تجارية راقية</h3>
+              <span data-i18n="categoryKitchen">مطابخ</span>
+              <h3 data-i18n="project2Title">مطبخ حديث بتفاصيل عملية</h3>
             </div>
           </article>
-          <article class="project-card reveal reveal-delay-2" data-category="details">
-            <img src="assets/images/project-03.jpg" alt="تفاصيل خامات وتشطيب" />
+          <article class="project-card reveal reveal-delay-2" data-category="bathroom">
+            <img src="assets/images/IMG-20260612-WA0034.jpg" alt="تفاصيل حمام وإضاءة وخامات" loading="lazy" />
             <div class="project-overlay">
-              <span>Details</span>
-              <h3>تفاصيل خامات وإضاءة</h3>
+              <span data-i18n="categoryBathroom">حمامات</span>
+              <h3 data-i18n="project3Title">تفاصيل حمام وإضاءة</h3>
             </div>
           </article>
-          <article class="project-card reveal" data-category="residential">
-            <img src="assets/images/project-04.jpg" alt="غرفة معيشة بتصميم داخلي" />
+          <article class="project-card reveal" data-category="bedroom">
+            <img src="assets/images/IMG-20260612-WA0031.jpg" alt="غرفة نوم بتصميم داخلي هادئ" loading="lazy" />
             <div class="project-overlay">
-              <span>Living</span>
-              <h3>تناسق ألوان وفراغات</h3>
+              <span data-i18n="categoryBedroom">غرفة نوم</span>
+              <h3 data-i18n="project4Title">غرفة نوم بخامات هادئة</h3>
             </div>
           </article>
-          <article class="project-card reveal reveal-delay-1" data-category="commercial">
-            <img src="assets/images/project-05.jpg" alt="تشطيب مكتب أو عيادة" />
+          <article class="project-card reveal reveal-delay-1" data-category="exterior">
+            <img src="assets/images/IMG-20260612-WA0143.jpg" alt="تصميم خارجي ومسبح" loading="lazy" />
             <div class="project-overlay">
-              <span>Office</span>
-              <h3>تنفيذ تجاري متكامل</h3>
+              <span data-i18n="categoryExterior">خارجي</span>
+              <h3 data-i18n="project5Title">مساحة خارجية ومسبح</h3>
             </div>
           </article>
           <article class="project-card wide reveal reveal-delay-2" data-category="details">
-            <img src="assets/images/project-06.jpg" alt="تفاصيل تصميم وتشطيب فاخرة" />
+            <img src="assets/images/IMG-20260612-WA0037.jpg" alt="غرفة طعام بتفاصيل معدنية وتشطيب فاخر" loading="lazy" />
             <div class="project-overlay">
-              <span>Finishing</span>
-              <h3>لمسات نهائية ترفع قيمة المكان</h3>
-              <p>استبدل هذه الصور بصور مشاريع O Plus الحقيقية قبل الإطلاق.</p>
+              <span data-i18n="categoryFinishing">تشطيب</span>
+              <h3 data-i18n="project6Title">غرفة طعام بتفاصيل معدنية</h3>
+              <p data-i18n="project6Text">إضاءة، تقسيمات، وخامات نهائية ترفع قيمة التجربة.</p>
+            </div>
+          </article>
+          <article class="project-card reveal" data-category="living">
+            <img src="assets/images/IMG-20260612-WA0093.jpg" alt="صالون كلاسيك بتشطيبات راقية" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryLiving">ريسبشن</span>
+              <h3 data-i18n="project7Title">صالون كلاسيك بإضاءة دافئة</h3>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" data-category="kitchen">
+            <img src="assets/images/IMG-20260612-WA0064.jpg" alt="مطبخ فاتح بخطوط عملية" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryKitchen">مطابخ</span>
+              <h3 data-i18n="project8Title">مطبخ فاتح بتوزيع عملي</h3>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-2" data-category="bathroom">
+            <img src="assets/images/IMG-20260612-WA0099.jpg" alt="حمام فاخر بتفاصيل ذهبية" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryBathroom">حمامات</span>
+              <h3 data-i18n="project9Title">حمام فاخر بتفاصيل ذهبية</h3>
+            </div>
+          </article>
+          <article class="project-card reveal" data-category="bedroom">
+            <img src="assets/images/IMG-20260612-WA0035.jpg" alt="غرفة نوم هادئة بلوح خلفي مميز" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryBedroom">غرفة نوم</span>
+              <h3 data-i18n="project10Title">غرفة نوم بلوح خلفي مميز</h3>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" data-category="details">
+            <img src="assets/images/IMG-20260612-WA0076.jpg" alt="تفاصيل إضاءة وممرات داخلية" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryDetails">تفاصيل</span>
+              <h3 data-i18n="project11Title">إضاءة وممرات داخلية</h3>
+            </div>
+          </article>
+          <article class="project-card wide reveal reveal-delay-2" data-category="exterior">
+            <img src="assets/images/IMG-20260612-WA0145.jpg" alt="ممر خارجي أخضر بتنسيق هادئ" loading="lazy" />
+            <div class="project-overlay">
+              <span data-i18n="categoryExterior">خارجي</span>
+              <h3 data-i18n="project12Title">ممر خارجي بتنسيق أخضر</h3>
             </div>
           </article>
         </div>
@@ -228,35 +331,35 @@
     <section class="section section-light process" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-heading centered reveal">
-          <span class="kicker">طريقة العمل</span>
-          <h2 id="process-title">رحلة واضحة للعميل من أول مكالمة لحد التسليم.</h2>
+          <span class="kicker" data-i18n="processKicker">طريقة العمل</span>
+          <h2 id="process-title" data-i18n="processTitle">رحلة واضحة للعميل من أول مكالمة لحد التسليم.</h2>
         </div>
 
         <div class="process-line">
           <article class="process-step reveal">
             <span>01</span>
-            <h3>فهم المشروع</h3>
-            <p>نحدد نوع المساحة، احتياجات العميل، الميزانية المتوقعة، وأسلوب التصميم المناسب.</p>
+            <h3 data-i18n="process1Title">فهم المشروع</h3>
+            <p data-i18n="process1Text">نحدد نوع المساحة، احتياجات العميل، الميزانية المتوقعة، وأسلوب التصميم المناسب.</p>
           </article>
           <article class="process-step reveal reveal-delay-1">
             <span>02</span>
-            <h3>التصميم والتصور</h3>
-            <p>نحوّل الأفكار إلى اتجاه بصري واضح يساعد العميل على تخيل النتيجة قبل التنفيذ.</p>
+            <h3 data-i18n="process2Title">التصميم والتصور</h3>
+            <p data-i18n="process2Text">نحوّل الأفكار إلى اتجاه بصري واضح يساعد العميل على تخيل النتيجة قبل التنفيذ.</p>
           </article>
           <article class="process-step reveal reveal-delay-2">
             <span>03</span>
-            <h3>تجهيز التنفيذ</h3>
-            <p>مراجعة البنود والخامات وتنسيق التوريدات وفريق العمل لضمان بداية منظمة.</p>
+            <h3 data-i18n="process3Title">تجهيز التنفيذ</h3>
+            <p data-i18n="process3Text">مراجعة البنود والخامات وتنسيق التوريدات وفريق العمل لضمان بداية منظمة.</p>
           </article>
           <article class="process-step reveal">
             <span>04</span>
-            <h3>إدارة الموقع</h3>
-            <p>متابعة مراحل التنفيذ، ضبط الجودة، ومعالجة التفاصيل اليومية داخل المشروع.</p>
+            <h3 data-i18n="process4Title">إدارة الموقع</h3>
+            <p data-i18n="process4Text">متابعة مراحل التنفيذ، ضبط الجودة، ومعالجة التفاصيل اليومية داخل المشروع.</p>
           </article>
           <article class="process-step reveal reveal-delay-1">
             <span>05</span>
-            <h3>التسليم النهائي</h3>
-            <p>مراجعة التشطيبات، اللمسات النهائية، وتسليم مساحة جاهزة للاستخدام.</p>
+            <h3 data-i18n="process5Title">التسليم النهائي</h3>
+            <p data-i18n="process5Text">مراجعة التشطيبات، اللمسات النهائية، وتسليم مساحة جاهزة للاستخدام.</p>
           </article>
         </div>
       </div>
@@ -265,29 +368,29 @@
     <section class="section section-dark why" aria-labelledby="why-title">
       <div class="container why-grid">
         <div class="section-heading reveal">
-          <span class="kicker">لماذا O Plus؟</span>
-          <h2 id="why-title">لأن العميل لا يحتاج مقاول فقط؛ يحتاج شريك يفهم التصميم والتنفيذ معًا.</h2>
+          <span class="kicker" data-i18n="whyKicker">لماذا Oplus؟</span>
+          <h2 id="why-title" data-i18n="whyTitle">لأن العميل لا يحتاج مقاول فقط؛ يحتاج شريك يفهم التصميم والتنفيذ معًا.</h2>
         </div>
         <div class="why-list reveal reveal-delay-1">
           <article>
-            <span>✦</span>
+            <span>01</span>
             <div>
-              <h3>تناسق بين التصميم والموقع</h3>
-              <p>القرارات التصميمية لا تكون منفصلة عن التنفيذ، مما يقلل التعديلات والمفاجآت.</p>
+              <h3 data-i18n="why1Title">تناسق بين التصميم والموقع</h3>
+              <p data-i18n="why1Text">القرارات التصميمية لا تكون منفصلة عن التنفيذ، مما يقلل التعديلات والمفاجآت.</p>
             </div>
           </article>
           <article>
-            <span>✦</span>
+            <span>02</span>
             <div>
-              <h3>تفاصيل فاخرة بدون ازدحام</h3>
-              <p>لغة بصرية نظيفة، خامات مختارة، وتفاصيل محسوبة بدل العشوائية.</p>
+              <h3 data-i18n="why2Title">تفاصيل فاخرة بدون ازدحام</h3>
+              <p data-i18n="why2Text">لغة بصرية نظيفة، خامات مختارة، وتفاصيل محسوبة بدل العشوائية.</p>
             </div>
           </article>
           <article>
-            <span>✦</span>
+            <span>03</span>
             <div>
-              <h3>تجربة عميل أوضح</h3>
-              <p>أقسام الصفحة والـCTA مصممة لتحويل الزائر من متفرج إلى عميل محتمل.</p>
+              <h3 data-i18n="why3Title">تجربة عميل أوضح</h3>
+              <p data-i18n="why3Text">أقسام الصفحة والـCTA مصممة لتحويل الزائر من متفرج إلى عميل محتمل.</p>
             </div>
           </article>
         </div>
@@ -297,42 +400,42 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-panel reveal">
-          <span class="kicker">ابدأ مشروعك</span>
-          <h2 id="contact-title">احجز استشارة وخلّي أول خطوة واضحة.</h2>
-          <p>املأ البيانات وسيتم تجهيز رسالة واتساب تلقائيًا بالتفاصيل الأساسية للمشروع.</p>
+          <span class="kicker" data-i18n="contactKicker">ابدأ مشروعك</span>
+          <h2 id="contact-title" data-i18n="contactTitle">احجز استشارة وخلّي أول خطوة واضحة.</h2>
+          <p data-i18n="contactIntro">املأ البيانات وسيتم تجهيز رسالة واتساب تلقائيًا بالتفاصيل الأساسية للمشروع.</p>
 
           <div class="contact-links">
-            <a href="tel:+201000019616"><span>موبايل</span><b>+20 100 001 9616</b></a>
-            <a href="tel:01060008763"><span>رقم إضافي</span><b>01060008763</b></a>
+            <a href="tel:+201000019616"><span data-i18n="mobile">موبايل</span><b>+20 100 001 9616</b></a>
+            <a href="tel:01060008763"><span data-i18n="secondPhone">رقم إضافي</span><b>01060008763</b></a>
             <a href="https://www.instagram.com/oplus_fitout" target="_blank" rel="noopener"><span>Instagram</span><b>@oplus_fitout</b></a>
           </div>
         </div>
 
         <form class="lead-form reveal reveal-delay-1" id="leadForm">
           <label>
-            <span>الاسم</span>
-            <input type="text" name="name" placeholder="اكتب اسمك" autocomplete="name" required />
+            <span data-i18n="formName">الاسم</span>
+            <input type="text" name="name" placeholder="اكتب اسمك" data-i18n-placeholder="formNamePlaceholder" autocomplete="name" required />
           </label>
           <label>
-            <span>رقم الهاتف</span>
-            <input type="tel" name="phone" placeholder="010..." autocomplete="tel" required />
+            <span data-i18n="formPhone">رقم الهاتف</span>
+            <input type="tel" name="phone" placeholder="010..." data-i18n-placeholder="formPhonePlaceholder" autocomplete="tel" required />
           </label>
           <label>
-            <span>نوع المشروع</span>
+            <span data-i18n="formProject">نوع المشروع</span>
             <select name="project" required>
-              <option value="" selected disabled>اختر نوع المشروع</option>
-              <option>شقة / فيلا</option>
-              <option>مكتب / عيادة / محل</option>
-              <option>تصميم داخلي فقط</option>
-              <option>تشطيب وتنفيذ كامل</option>
-              <option>استشارة مبدئية</option>
+              <option value="" selected disabled data-i18n="formProjectPlaceholder">اختر نوع المشروع</option>
+              <option data-i18n="projectOption1">شقة / فيلا</option>
+              <option data-i18n="projectOption2">مكتب / عيادة / محل</option>
+              <option data-i18n="projectOption3">تصميم داخلي فقط</option>
+              <option data-i18n="projectOption4">تشطيب وتنفيذ كامل</option>
+              <option data-i18n="projectOption5">استشارة مبدئية</option>
             </select>
           </label>
           <label>
-            <span>تفاصيل سريعة</span>
-            <textarea name="message" rows="4" placeholder="مثال: مساحة المشروع، الموقع، المرحلة الحالية..."></textarea>
+            <span data-i18n="formMessage">تفاصيل سريعة</span>
+            <textarea name="message" rows="4" placeholder="مثال: مساحة المشروع، الموقع، المرحلة الحالية..." data-i18n-placeholder="formMessagePlaceholder"></textarea>
           </label>
-          <button class="btn btn-primary full" type="submit">إرسال على واتساب</button>
+          <button class="btn btn-primary full" type="submit" data-i18n="sendWhatsapp">إرسال على واتساب</button>
         </form>
       </div>
     </section>
@@ -341,22 +444,35 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/images/logo-placeholder.svg" alt="O Plus Fit-Out" width="48" height="48" />
+        <img src="assets/images/Logo.jpeg" alt="Oplus" width="48" height="48" />
         <div>
-          <b>O Plus Fit-Out</b>
-          <span>Interior & Exterior Architecture</span>
+          <b data-i18n="brandName">Oplus</b>
+          <span data-i18n="brandTagline">Interior Design & Fit-Out</span>
         </div>
       </div>
-      <p>© <span id="year"></span> O Plus Fit-Out. جميع الحقوق محفوظة.</p>
-      <a href="#top">العودة للأعلى</a>
+      <p>© <span id="year"></span> Oplus. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+      <a href="#top" data-i18n="backTop">العودة للأعلى</a>
     </div>
   </footer>
 
-  <a class="floating-whatsapp" href="https://wa.me/201000019616?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20O%20Plus%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
-    <span>واتساب</span>
+  <a class="floating-whatsapp" href="https://wa.me/201000019616?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20Oplus%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%2F%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%AF%D9%8A%D9%83%D9%88%D8%B1%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+    <span data-i18n="whatsapp">واتساب</span>
     <b>+</b>
   </a>
 
-  <script src="assets/js/main.js"></script>
+  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="إغلاق المعرض">×</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="الصورة السابقة">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" src="" alt="" />
+      <figcaption>
+        <span id="lightboxCategory"></span>
+        <strong id="lightboxTitle"></strong>
+      </figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="الصورة التالية">›</button>
+  </div>
+
+  <script src="assets/js/main.js?v=hero-motion-default-2"></script>
 </body>
 </html>
