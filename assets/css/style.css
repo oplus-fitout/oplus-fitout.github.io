@@ -1097,6 +1097,12 @@ html[dir="ltr"] .contact-links a:hover {
   transform: translateY(12px);
 }
 
+.menu-open .floating-whatsapp {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
 .floating-whatsapp b {
   display: inline-flex;
   width: 30px;
@@ -1614,6 +1620,7 @@ html[dir="ltr"] .kicker::before {
     position: fixed;
     inset-inline: 20px;
     inset-block-start: 92px;
+    z-index: 1;
     display: grid;
     gap: 8px;
     padding: 18px;
@@ -2055,6 +2062,23 @@ html[data-theme="light"] .contact-links span {
 html[data-theme="light"] .site-footer {
   color: rgba(23,25,20,.68);
   background: #e7dcc8;
+}
+
+@media (max-width: 1060px) {
+  html[data-theme="light"] .main-nav {
+    border-color: rgba(55,47,35,.16);
+    background: rgba(249,245,235,.96);
+    box-shadow: 0 24px 68px rgba(74,54,31,.16);
+  }
+
+  html[data-theme="light"] .main-nav a {
+    color: #171914;
+  }
+
+  html[data-theme="light"] .main-nav a:hover,
+  html[data-theme="light"] .main-nav a.active {
+    background: rgba(153,107,46,.11);
+  }
 }
 
 @media (max-width: 720px) {

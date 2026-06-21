@@ -682,7 +682,7 @@ if (floatingWhatsapp && 'IntersectionObserver' in window) {
     floatingWhatsapp.classList.toggle('is-hidden', hiddenFloatingSections.size > 0);
   }, { threshold: 0.12 });
 
-  [contactSection, portfolioSection].filter(Boolean).forEach((section) => floatingObserver.observe(section));
+  [hero, contactSection, portfolioSection].filter(Boolean).forEach((section) => floatingObserver.observe(section));
 }
 
 if (statNumbers.length) {
